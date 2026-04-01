@@ -1,26 +1,64 @@
 @import "tailwindcss";
+@import "@fontsource/amiri/400.css";
+@import "@fontsource/amiri/700.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #07090f;
+  --foreground: #f2ead6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #07090f;
+  --color-foreground: #f2ead6;
+  --color-gold: #c9922a;
+  --color-gold-light: #f0d060;
+  --color-parchment: #f2ead6;
+  --color-panel: #11141f;
+  --font-body: var(--font-crimson);
+  --font-heading: var(--font-cinzel);
+  --font-arabic: "Amiri", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+@keyframes scholar-light-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.scholar-light-glow {
+  transform-origin: center center;
+  animation: scholar-light-pulse 3s ease-in-out infinite;
+}
+
+@keyframes xp-bar-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.xp-bar-fill {
+  background: linear-gradient(
+    90deg,
+    #6b4c0a,
+    #c9922a,
+    #f0d060,
+    #c9922a,
+    #6b4c0a
+  );
+  background-size: 200% 100%;
+  animation: xp-bar-shimmer 2.5s ease-in-out infinite;
 }
